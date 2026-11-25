@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Summit House — Nepal Himalayan Expeditions",
+  "description": "Luxury Nepal-based mountaineering, 8,000m expeditions, Seven Summits, technical peak climbing, and private Himalayan trekking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
