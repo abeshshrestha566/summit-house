@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, ChevronDown, MessageCircle, Search, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { GENERAL_FAQS, type FaqCategory } from '../data/editorial';
 import { IMAGES } from '../data/images';
@@ -10,24 +10,38 @@ const FAQ_CATEGORIES: ('All' | FaqCategory)[] = [
   'Fitness', 'Altitude Sickness', 'Equipment', 'Accommodation', 'Safety', 'Weather and Seasons',
 ];
 
+type FaqSort = 'featured' | 'az' | 'topic';
+
 export function FaqPage() {
   const [selectedCategory, setSelectedCategory] = useState<'All' | FaqCategory>('All');
   const [query, setQuery] = useState('');
+  const [sortOrder, setSortOrder] = useState<FaqSort>('featured');
   const [openQuestion, setOpenQuestion] = useState<string | null>(GENERAL_FAQS[0]?.question ?? null);
 
   const filteredFaqs = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
-    return GENERAL_FAQS.filter((faq) => {
+    const filtered = GENERAL_FAQS.filter((faq) => {
       const matchesCategory = selectedCategory === 'All' || faq.category === selectedCategory;
       const matchesQuery = !normalizedQuery || faq.question.toLowerCase().includes(normalizedQuery) || faq.answer.toLowerCase().includes(normalizedQuery);
       return matchesCategory && matchesQuery;
     });
-  }, [selectedCategory, query]);
+    if (sortOrder === 'az') return [...filtered].sort((a, b) => a.question.localeCompare(b.question));
+    if (sortOrder === 'topic') return [...filtered].sort((a, b) => a.category.localeCompare(b.category) || a.question.localeCompare(b.question));
+    return filtered;
+  }, [selectedCategory, query, sortOrder]);
 
   const changeCategory = (category: 'All' | FaqCategory) => {
     setSelectedCategory(category);
     setOpenQuestion(null);
   };
+
+  const clearFilters = () => {
+    setQuery('');
+    setSortOrder('featured');
+    changeCategory('All');
+  };
+
+  const hasActiveFilters = query.trim() !== '' || selectedCategory !== 'All' || sortOrder !== 'featured';
 
   return (
     <div className="bg-white text-[#171A18]">
@@ -47,7 +61,7 @@ export function FaqPage() {
             </div>
           </div>
           <div className="relative min-h-[320px] overflow-hidden rounded-2xl bg-[#25312B] shadow-[0_24px_60px_-32px_rgba(23,26,24,0.45)] sm:min-h-[410px]">
-            <img src={IMAGES.baseCamp.src} alt={IMAGES.baseCamp.alt} className="absolute inset-0 h-full w-full object-cover" />
+            <img src={IMAGES.faqHero.src} alt={IMAGES.faqHero.alt} className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#101613]/80 via-[#101613]/10 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-8">
               <div><p className="font-mono text-[10px] font-medium tracking-[0.18em] uppercase text-white/70">Summit House support</p><p className="mt-2 font-serif text-[24px] text-white sm:text-[28px]">Prepare with confidence</p></div>
@@ -57,36 +71,68 @@ export function FaqPage() {
         </div>
       </section>
 
-      <section aria-label="Search and filter frequently asked questions" className="border-b border-[#E8EAE6] bg-white">
-        <div className="mx-auto max-w-[1360px] px-6 py-7 lg:px-10 lg:py-8">
-          <div className="flex flex-col justify-between gap-5 border-b border-[#E8EAE6] pb-5 sm:flex-row sm:items-end">
-            <div><p className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-[#536B5B]">Help centre</p><h2 className="mt-1 font-serif text-[28px]">What can we help with?</h2></div>
-            <label className="relative block w-full sm:max-w-[390px]">
-              <span className="sr-only">Search questions and answers</span>
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#747A75]" aria-hidden="true" />
-              <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search permits, insurance, altitude..." className="w-full rounded-xl border border-[#E2E6E1] bg-[#F7F8F6] py-3.5 pl-11 pr-10 text-[13px] text-[#171A18] placeholder:text-[#89918A] transition-colors focus:border-[#536B5B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#536B5B]/10" />
-              {query && <button type="button" aria-label="Clear search" onClick={() => setQuery('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-[#747A75] hover:bg-[#E8EAE6] hover:text-[#171A18]"><X className="h-3.5 w-3.5" /></button>}
-            </label>
-          </div>
-          <div className="mt-5 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter by topic">
-            {FAQ_CATEGORIES.map((category) => {
-              const count = category === 'All' ? GENERAL_FAQS.length : GENERAL_FAQS.filter((faq) => faq.category === category).length;
-              const active = selectedCategory === category;
-              return <button key={category} type="button" aria-pressed={active} onClick={() => changeCategory(category)} className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2.5 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#536B5B] focus-visible:ring-offset-2 sm:px-4 sm:text-[12px] ${active ? 'border-[#263A30] bg-[#263A30] text-white' : 'border-[#E8EAE6] bg-white text-[#4F5751] hover:border-[#8FA092] hover:bg-[#F7F8F6]'}`}>
-                {category}<span className={`font-mono text-[10px] ${active ? 'text-white/65' : 'text-[#9AA19B]'}`}>{String(count).padStart(2, '0')}</span>
-              </button>;
-            })}
-          </div>
-          <div className="mt-3 flex items-center justify-between gap-3 border-t border-[#F0F1EF] pt-4 text-[12px]">
-            <p className="text-[#737B74]">Showing <span className="font-semibold text-[#171A18]">{filteredFaqs.length}</span> {filteredFaqs.length === 1 ? 'answer' : 'answers'}</p>
-            {(query || selectedCategory !== 'All') && <button type="button" onClick={() => { setQuery(''); changeCategory('All'); }} className="font-semibold text-[#536B5B] transition-colors hover:text-[#171A18]">Clear filters</button>}
+      <section aria-label="Search and filter frequently asked questions" className="border-b border-[#DCE1DC] bg-[#F4F7F9]">
+        <div className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+          <div className="rounded-[24px] border border-[#D6E0E6] bg-white p-5 shadow-[0_22px_60px_-46px_rgba(15,42,58,0.4)] sm:p-8 lg:p-9">
+            <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+              <div>
+                <p className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-[#536B5B]"><SlidersHorizontal className="h-4 w-4" aria-hidden="true" />Help centre</p>
+                <h2 className="mt-3 font-serif text-[34px] leading-tight text-[#171A18]">Find the answer you need</h2>
+              </div>
+              <p className="max-w-xl text-[15px] leading-7 text-[#626A64]">Search expedition guidance and narrow the answers by planning topic, preparation stage, or alphabetical order.</p>
+            </div>
+
+            <div className="mt-8 grid gap-3 border-b border-[#DCE1DC] pb-7 lg:grid-cols-[minmax(0,1fr)_230px_230px]">
+              <label className="relative block">
+                <span className="sr-only">Search questions and answers</span>
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#697983]" aria-hidden="true" />
+                <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search permits, insurance, altitude..." className="min-h-14 w-full rounded-xl border border-[#D6E0E6] bg-[#F4F7F9] py-3 pl-12 pr-11 text-[15px] text-[#172A36] placeholder:text-[#87959E] transition-colors focus:border-[#607E91] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#607E91]/15" />
+                {query && <button type="button" aria-label="Clear search" onClick={() => setQuery('')} className="absolute right-3 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-[#697983] transition-colors hover:bg-[#E3EAF0] hover:text-[#172A36]"><X className="h-4 w-4" /></button>}
+              </label>
+
+              <label className="relative block">
+                <span className="sr-only">Filter by topic</span>
+                <select value={selectedCategory} onChange={(event) => changeCategory(event.target.value as 'All' | FaqCategory)} className="min-h-14 w-full appearance-none rounded-xl border border-[#D6E0E6] bg-white px-4 pr-10 text-[14px] font-medium text-[#29495D] transition-colors focus:border-[#607E91] focus:outline-none focus:ring-2 focus:ring-[#607E91]/15">
+                  {FAQ_CATEGORIES.map((category) => <option key={category} value={category}>{category === 'All' ? 'All topics' : category}</option>)}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#697983]" aria-hidden="true" />
+              </label>
+
+              <label className="relative block">
+                <span className="sr-only">Sort answers</span>
+                <select value={sortOrder} onChange={(event) => setSortOrder(event.target.value as FaqSort)} className="min-h-14 w-full appearance-none rounded-xl border border-[#D6E0E6] bg-white px-4 pr-10 text-[14px] font-medium text-[#29495D] transition-colors focus:border-[#607E91] focus:outline-none focus:ring-2 focus:ring-[#607E91]/15">
+                  <option value="featured">Featured order</option>
+                  <option value="az">Question A–Z</option>
+                  <option value="topic">Group by topic</option>
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#697983]" aria-hidden="true" />
+              </label>
+            </div>
+
+            <div className="pt-6">
+              <p className="mb-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#697983]">Browse by topic</p>
+              <div className="flex flex-wrap gap-2" aria-label="Filter by topic">
+                {FAQ_CATEGORIES.map((category) => {
+                  const count = category === 'All' ? GENERAL_FAQS.length : GENERAL_FAQS.filter((faq) => faq.category === category).length;
+                  const active = selectedCategory === category;
+                  return <button key={category} type="button" aria-pressed={active} onClick={() => changeCategory(category)} className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-5 py-2.5 text-[14px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#607E91] focus-visible:ring-offset-2 ${active ? 'border-[#29495D] bg-[#29495D] text-white shadow-sm' : 'border-[#D6E0E6] bg-white text-[#52616A] hover:border-[#8295A1] hover:bg-[#F4F7F9]'}`}>
+                    {category}<span className={`font-mono text-[11px] ${active ? 'text-white/70' : 'text-[#83929B]'}`}>{String(count).padStart(2, '0')}</span>
+                  </button>;
+                })}
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#DCE1DC] pt-5 text-[14px]">
+              <p className="text-[#697983]">Showing <span className="font-semibold text-[#172A36]">{filteredFaqs.length}</span> of {GENERAL_FAQS.length} answers</p>
+              {hasActiveFilters && <button type="button" onClick={clearFilters} className="rounded-full border border-[#C7D4DC] px-4 py-2 font-semibold text-[#29495D] transition-colors hover:border-[#29495D] hover:bg-[#29495D] hover:text-white">Clear all filters</button>}
+            </div>
           </div>
         </div>
       </section>
 
-      <main className="mx-auto grid max-w-[1360px] grid-cols-1 gap-10 px-6 py-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16 lg:px-10 lg:py-16">
+      <main className="mx-auto max-w-[1080px] px-6 py-10 lg:px-10 lg:py-16">
         <section aria-label="Frequently asked questions" className="min-w-0">
-          {filteredFaqs.length === 0 ? <div className="rounded-xl border border-dashed border-[#DCE1DC] bg-white px-6 py-16 text-center"><p className="font-serif text-[28px]">No answers found</p><p className="mt-2 text-[13px] text-[#747A75]">Try another search term or browse all topics.</p><button type="button" onClick={() => { setQuery(''); changeCategory('All'); }} className="mt-4 text-[12px] font-semibold text-[#536B5B] underline underline-offset-4">Clear filters</button></div> : <div className="space-y-3">
+          {filteredFaqs.length === 0 ? <div className="rounded-xl border border-dashed border-[#DCE1DC] bg-white px-6 py-16 text-center"><p className="font-serif text-[28px]">No answers found</p><p className="mt-2 text-[13px] text-[#747A75]">Try another search term or browse all topics.</p><button type="button" onClick={clearFilters} className="mt-4 text-[12px] font-semibold text-[#536B5B] underline underline-offset-4">Clear filters</button></div> : <div className="space-y-3">
             {filteredFaqs.map((faq, index) => {
               const isOpen = openQuestion === faq.question;
               const panelId = `faq-answer-${index}`;
@@ -102,13 +148,6 @@ export function FaqPage() {
           </div>}
         </section>
 
-        <aside className="h-fit rounded-2xl bg-[#263A30] p-6 text-white lg:sticky lg:top-28">
-          <p className="font-mono text-[10px] font-semibold tracking-[0.17em] uppercase text-[#D3C3A5]">Still have a question?</p>
-          <h2 className="mt-3 font-serif text-[28px] leading-tight">Talk with our team.</h2>
-          <p className="mt-3 text-[13px] leading-6 text-white/70">Our Kathmandu operations team can help you plan the details of your expedition.</p>
-          <Link to="/contact" className="mt-6 inline-flex w-full items-center justify-between rounded-lg bg-white px-4 py-3 text-[12px] font-semibold text-[#263A30] transition-colors hover:bg-[#E3D5BC]">Contact Summit House<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-          <div className="mt-5 flex items-center gap-2 border-t border-white/15 pt-4 text-[11px] text-white/65"><Check className="h-3.5 w-3.5 text-[#D3C3A5]" aria-hidden="true" />Personal guidance from Kathmandu</div>
-        </aside>
       </main>
     </div>
   );

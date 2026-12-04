@@ -27,7 +27,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Co-Founder & Head of High-Altitude Operations',
     department: 'Founders',
     origin: 'Solukhumbu & Kathmandu, Nepal',
-    image: 'sherpaRidge',
+    image: 'teamFounderMountaineering',
     credentials: 'IFMGA / NMA Senior Instructor Credential Slot · Replace with Verified Bio',
     bio: 'Leads route-fixing strategy, permit compliance with Nepal’s Department of Tourism, and upper-camp safety protocols across all 8,000m and 7,000m expeditions.',
     isPlaceholderNotice: 'Representative leadership role — replace with verified founder biography and official summit records prior to commercial launch.',
@@ -38,21 +38,21 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Co-Founder & Expedition Operations Director',
     department: 'Founders',
     origin: 'Kathmandu, Nepal',
-    image: 'baseCamp',
+    image: 'teamFounderOperations',
     credentials: 'Aviation, Evacuation & Base Camp Infrastructure Lead',
     bio: 'Oversees Kathmandu guest hospitality, helicopter charter agreements, hyperbaric medical logistics, and environmental pack-out audits across Khumbu, Manaslu, and Karakoram.',
     isPlaceholderNotice: 'Representative operational role — replace with verified executive profile prior to publication.',
   },
   {
     id: 'leader-1',
-    name: 'Senior Lead Climbing Sirdar [Placeholder Profile]',
+    name: 'Ram Lama',
     role: '8,000m Expedition Leader (Everest & Manaslu)',
     department: 'Expedition Leaders',
     origin: 'Pangboche, Khumbu, Nepal',
-    image: 'sherpaRidge',
+    image: 'teamExpeditionLeader',
     credentials: 'NMA Certified High-Altitude Guide · Wilderness First Responder',
-    bio: 'Directs rope-fixing teams, oxygen caching schedules, and summit-night pacing decisions in coordination with meteorological briefings.',
-    isPlaceholderNotice: 'Illustrative roster slot — actual named Sirdar and verified Himalayan Mountaineering Association records assigned per departure.',
+    bio: 'Raised in Solukhumbu, Ram Lama brings two decades of high-altitude expedition experience to the leadership of our most committing Himalayan objectives.',
+    isPlaceholderNotice: 'Departure-specific guide assignments and current credentials are reconfirmed inside every expedition dossier.',
   },
   {
     id: 'guide-1',
@@ -60,7 +60,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Technical Peak Lead (Ama Dablam & 7,000m)',
     department: 'Senior Mountain Guides',
     origin: 'Namche Bazaar / Pokhara, Nepal',
-    image: 'amaDablam',
+    image: 'teamTechnicalGuide',
     credentials: 'Technical Rock & Mixed Ice Specialist · NMA Certified',
     bio: 'Specializes in small-team technical ascents including Ama Dablam Southwest Ridge, Baruntse, and Chulu East, leading pre-climb crampon and fixed-line clinics.',
     isPlaceholderNotice: 'Illustrative guide slot — individual guide credentials and insurance certificates supplied in pre-departure dossier.',
@@ -71,7 +71,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: '1:1 Summit Support & Rope-Fixing Specialists',
     department: 'Sherpa Team',
     origin: 'Khumbu, Makalu & Rolwaling Valleys, Nepal',
-    image: 'everestDawn',
+    image: 'teamSherpaTeam',
     credentials: 'High-Altitude Medical Insurance · Fair-Wage & Summit Bonus Charter',
     bio: 'Our backbone on every high-altitude mountain. Every Climbing Sherpa operates under direct fair-wage contracts, comprehensive life/evacuation insurance, and balanced load limits.',
     isPlaceholderNotice: 'Named 1:1 Sherpa pairing is confirmed 30 days prior to expedition arrival in Kathmandu.',
@@ -82,7 +82,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Senior Cultural & High-Pass Trek Leaders',
     department: 'Trekking Guides',
     origin: 'Solukhumbu, Gorkha & Manang, Nepal',
-    image: 'khumbuTrail',
+    image: 'teamTrekkingGuides',
     credentials: 'TAAN / NATHM Government Licensed · High-Altitude First Aid',
     bio: 'Fluent English-speaking mountain leaders trained in Lake Louise AMS recognition, daily pulse oximetry tracking, and deep regional heritage storytelling.',
     isPlaceholderNotice: 'Individual trek leader assignment is shared in your pre-trek Kathmandu briefing pack.',
@@ -93,7 +93,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: '24/7 Logistics, Permits & Weather Coordination',
     department: 'Operations & Logistics',
     origin: 'Lazimpat, Kathmandu, Nepal',
-    image: 'manasluMassif',
+    image: 'teamOperationsTeam',
     credentials: '24/7 Satellite Telemetry & Helicopter Rescue Dispatch',
     bio: 'Coordinates airport pickups, Department of Tourism briefings, satellite tracking feeds, and daily upper-air meteorological interpretation for teams in the field.',
     isPlaceholderNotice: 'Staffed continuously throughout spring and autumn Himalayan climbing windows.',
@@ -268,7 +268,7 @@ export interface GalleryPhoto {
   elevation: string;
   category: Exclude<GalleryCategory, 'All'>;
   image: ImageKey;
-  aspect: 'tall' | 'wide' | 'standard';
+  aspect: 'tall' | 'portrait' | 'wide' | 'standard';
 }
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
@@ -315,7 +315,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     elevation: '3,860m',
     category: 'Sherpa Culture',
     image: 'khumbuTrail',
-    aspect: 'standard',
+    aspect: 'portrait',
   },
   {
     id: 'g6',

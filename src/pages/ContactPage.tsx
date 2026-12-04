@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { Check, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { PageHeader } from '../components/PageHeader';
 import { Reveal } from '../components/Reveal';
+import { IMAGES } from '../data/images';
 
 export function ContactPage() {
   const [name, setName] = useState('');
@@ -42,12 +42,32 @@ export function ContactPage() {
 
   return (
     <div className="bg-white">
-      <PageHeader
-        kicker="Kathmandu Operations Desk"
-        title="Contact Us"
-        description="Reach our Lazimpat, Kathmandu office directly for expedition scheduling, private trekking logistics, media inquiries, or pre-departure permit support."
-        breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Contact' }]}
-      />
+      <section className="relative flex min-h-[88svh] overflow-hidden bg-[#071017] text-white sm:min-h-[92svh]">
+        <img
+          src={IMAGES.amaDablam.src}
+          alt={IMAGES.amaDablam.alt}
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 h-full w-full scale-[1.02] object-cover object-[center_46%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#06111A]/90 via-[#06111A]/40 to-[#06111A]/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#06111A]/78 via-[#06111A]/5 to-[#06111A]/38" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#06111A]/45 to-transparent" aria-hidden="true" />
+
+        <div className="relative mx-auto flex min-h-[88svh] w-full max-w-[1360px] flex-col px-6 pb-10 pt-28 sm:min-h-[92svh] sm:pb-12 lg:px-10 lg:pb-14">
+          <div className="mt-auto max-w-[780px] pb-8 sm:pb-12">
+            <Reveal>
+              <p className="text-[11px] font-semibold tracking-[0.28em] uppercase text-white/78">Contact us · Kathmandu operations</p>
+              <h1 className="mt-5 font-serif text-[54px] font-normal leading-[0.94] tracking-[-0.045em] text-white drop-shadow-[0_4px_28px_rgba(0,0,0,0.42)] sm:text-[76px] lg:text-[96px]">
+                Let&apos;s find<br />your horizon.
+              </h1>
+              <p className="mt-7 max-w-[610px] text-[16px] leading-8 text-white/82 sm:text-[18px]">
+                Reach our Kathmandu team directly for expedition planning, private trekking logistics, and thoughtful advice on the right mountain journey.
+              </p>
+            </Reveal>
+          </div>
+
+        </div>
+      </section>
 
       <section className="border-b border-[#E8EAE6] bg-white">
         <div className="mx-auto grid max-w-[1360px] grid-cols-1 gap-14 px-6 py-16 lg:grid-cols-12 lg:px-10 lg:py-20">

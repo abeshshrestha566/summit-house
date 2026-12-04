@@ -77,7 +77,7 @@ export function TheRangeSection() {
   return (
     <section
       aria-label="Signature Peaks Range Showcase"
-      className="relative flex min-h-[82vh] w-full flex-col justify-between overflow-hidden border-b border-[#E8EAE6] bg-[#10161B] text-white"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden border-b border-[#E8EAE6] bg-[#10161B] text-white sm:min-h-[82vh]"
     >
       {/* Crossfading Full-Bleed Alpine Backdrop Framed Right */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -113,9 +113,9 @@ export function TheRangeSection() {
       </div>
 
       {/* Main Container */}
-      <div className="relative z-10 mx-auto flex min-h-[82vh] w-full max-w-[1360px] flex-col justify-between px-6 py-16 lg:px-12 lg:py-20">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1360px] flex-col justify-between px-4 py-12 min-[390px]:px-5 sm:min-h-[82vh] sm:px-6 sm:py-16 lg:px-12 lg:py-20">
         {/* Top Kicker */}
-        <p className="font-mono text-[11px] font-medium tracking-[0.26em] uppercase text-[#D86E3A]">
+        <p className="font-mono text-[11px] font-medium tracking-[0.26em] uppercase text-[#AEBFC9]">
           The Range
         </p>
 
@@ -173,13 +173,13 @@ export function TheRangeSection() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveIndex(idx)}
-                className="group relative border-t border-white/20 pt-3.5 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D86E3A]"
+                className="group relative border-t border-white/20 pt-3.5 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#AEBFC9]"
               >
                 {isSelected && (
                   <motion.span
                     layoutId="range-active-indicator"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    className="absolute inset-x-0 top-0 h-[2px] bg-[#D86E3A]"
+                    className="absolute inset-x-0 top-0 h-[2px] bg-[#AEBFC9]"
                   />
                 )}
 

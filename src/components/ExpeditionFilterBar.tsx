@@ -1,4 +1,4 @@
-import { RotateCcw, Search } from 'lucide-react';
+import { ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react';
 import type { Expedition, ExpeditionCategory } from '../data/expeditions';
 
 export type CategoryFilter = 'all' | ExpeditionCategory;
@@ -173,6 +173,7 @@ interface ExpeditionFilterBarProps {
   onSortChange: (value: ExpeditionSortOption) => void;
   resultCount: number;
   totalCount: number;
+  categoryCounts: Record<CategoryFilter, number>;
   onReset: () => void;
 }
 
@@ -191,6 +192,7 @@ export function ExpeditionFilterBar({
   onSortChange,
   resultCount,
   totalCount,
+  categoryCounts,
   onReset,
 }: ExpeditionFilterBarProps) {
   const hasActiveFilters =
@@ -201,167 +203,66 @@ export function ExpeditionFilterBar({
     altitude !== 'all' ||
     sortBy !== 'altitude-desc';
 
+  const selectClassName = 'min-h-14 w-full appearance-none rounded-xl border border-[#D6E0E6] bg-white px-4 pr-10 text-[14px] font-medium text-[#29495D] transition-colors focus:border-[#607E91] focus:outline-none focus:ring-2 focus:ring-[#607E91]/15 cursor-pointer';
+
   return (
-    <section
-      aria-label="Filter and sort expeditions"
-      className="border-b border-[#E8EAE6] bg-white"
-    >
-      <div className="mx-auto max-w-[1360px] px-6 py-7 lg:px-10 lg:py-9">
-        <div
-          role="tablist"
-          aria-label="Expedition category"
-          className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {CATEGORY_TABS.map((tab) => {
-            const isActive = activeCategory === tab.key;
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => onCategoryChange(tab.key)}
-                className={`rounded-full border px-4 py-2.5 text-[12px] font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-                  isActive
-                    ? 'border-[#263A30] bg-[#263A30] text-white shadow-sm'
-                    : 'border-[#E8EAE6] bg-white text-[#4F5751] hover:border-[#8FA092] hover:bg-[#F7F8F6]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+    <section aria-label="Filter and sort expeditions" className="border-b border-[#DCE1DC] bg-[#F4F7F9]">
+      <div className="mx-auto max-w-[1360px] px-3 py-5 min-[390px]:px-4 sm:px-6 sm:py-8 lg:px-10 lg:py-10">
+        <div className="rounded-[18px] border border-[#D6E0E6] bg-white p-4 shadow-[0_22px_60px_-46px_rgba(15,42,58,0.4)] min-[390px]:p-5 sm:rounded-[24px] sm:p-8 lg:p-9">
+          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+            <div>
+              <p className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-[#536B5B]"><SlidersHorizontal className="h-4 w-4" aria-hidden="true" />Expedition portfolio</p>
+              <h2 className="mt-2 font-serif text-[30px] leading-tight text-[#171A18] sm:mt-3 sm:text-[34px]">Find your next objective</h2>
+            </div>
+            <p className="max-w-xl text-[15px] leading-7 text-[#626A64]">Search and compare expeditions by technical grade, duration, altitude, and objective type.</p>
+          </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-[12px] font-medium text-[#737B74]">
-            Showing <span className="font-semibold text-[#171A18]">{resultCount}</span> of{' '}
-            <span className="font-semibold text-[#171A18]">{totalCount}</span> expeditions
-          </p>
-
-          {hasActiveFilters && (
-            <button
-              type="button"
-              onClick={onReset}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE1DC] bg-white px-3.5 py-2 text-[12px] font-medium text-[#263A30] transition-colors hover:border-[#536B5B] whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <RotateCcw className="h-3 w-3" aria-hidden="true" />
-              <span>Reset All Filters</span>
-            </button>
-          )}
-        </div>
-
-        <div className="mt-5 rounded-2xl border border-[#E8EAE6] bg-[#F7F8F6] p-4 sm:p-5">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-4">
-            <label
-              htmlFor="expedition-search"
-              className="block text-[11px] font-semibold tracking-[0.08em] uppercase text-[#657067]"
-            >
-              Search Objectives
+          <div className="mt-6 grid gap-3 border-b border-[#DCE1DC] pb-6 sm:mt-8 md:grid-cols-2 xl:grid-cols-[minmax(250px,1.35fr)_1fr_0.82fr_1fr_1.2fr] xl:pb-7">
+            <label className="block">
+              <span className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.1em] text-[#697983]">Search objectives</span>
+              <span className="relative block">
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#697983]" aria-hidden="true" />
+                <input id="expedition-search" type="search" value={searchQuery} onChange={(event) => onSearchChange(event.target.value)} placeholder="Peak, region, or season..." className="min-h-14 w-full rounded-xl border border-[#D6E0E6] bg-[#F4F7F9] py-3 pl-12 pr-11 text-[15px] text-[#172A36] placeholder:text-[#87959E] transition-colors focus:border-[#607E91] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#607E91]/15" />
+                {searchQuery && <button type="button" aria-label="Clear expedition search" onClick={() => onSearchChange('')} className="absolute right-3 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-[#697983] transition-colors hover:bg-[#E3EAF0] hover:text-[#172A36]"><X className="h-4 w-4" /></button>}
+              </span>
             </label>
-            <div className="relative mt-1.5">
-              <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#747A75]"
-                aria-hidden="true"
-              />
-              <input
-                id="expedition-search"
-                type="search"
-                value={searchQuery}
-                onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Peak, region, or season..."
-                className="w-full rounded-lg border border-[#E2E6E1] bg-white py-3 pl-10 pr-4 text-[13px] text-[#171A18] placeholder:text-[#89918A] shadow-sm shadow-black/[0.02] focus:border-[#536B5B] focus:outline-none focus:ring-2 focus:ring-[#536B5B]/10"
-              />
+
+            <label className="block">
+              <span className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.1em] text-[#697983]">Difficulty</span>
+              <span className="relative block"><select value={difficulty} onChange={(event) => onDifficultyChange(event.target.value as DifficultyFilter)} className={selectClassName}>{DIFFICULTY_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select><ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#697983]" aria-hidden="true" /></span>
+            </label>
+
+            <label className="block">
+              <span className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.1em] text-[#697983]">Duration</span>
+              <span className="relative block"><select value={duration} onChange={(event) => onDurationChange(event.target.value as DurationFilter)} className={selectClassName}>{DURATION_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select><ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#697983]" aria-hidden="true" /></span>
+            </label>
+
+            <label className="block">
+              <span className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.1em] text-[#697983]">Peak altitude</span>
+              <span className="relative block"><select value={altitude} onChange={(event) => onAltitudeChange(event.target.value as AltitudeFilter)} className={selectClassName}>{ALTITUDE_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select><ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#697983]" aria-hidden="true" /></span>
+            </label>
+
+            <label className="block md:col-span-2 xl:col-span-1">
+              <span className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.1em] text-[#697983]">Sort by</span>
+              <span className="relative block"><select value={sortBy} onChange={(event) => onSortChange(event.target.value as ExpeditionSortOption)} className={selectClassName}>{SORT_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select><ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#697983]" aria-hidden="true" /></span>
+            </label>
+          </div>
+
+          <div className="pt-6">
+            <p className="mb-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#697983]">Browse by objective</p>
+            <div role="tablist" aria-label="Expedition category" className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] min-[390px]:-mx-5 min-[390px]:px-5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+              {CATEGORY_TABS.map((tab) => {
+                const isActive = activeCategory === tab.key;
+                return <button key={tab.key} type="button" role="tab" aria-selected={isActive} onClick={() => onCategoryChange(tab.key)} className={`inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border px-4 py-2.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#607E91] focus-visible:ring-offset-2 sm:px-5 sm:text-[14px] ${isActive ? 'border-[#29495D] bg-[#29495D] text-white shadow-sm' : 'border-[#D6E0E6] bg-white text-[#52616A] hover:border-[#8295A1] hover:bg-[#F4F7F9]'}`}>{tab.label}<span className={`font-mono text-[11px] ${isActive ? 'text-white/70' : 'text-[#83929B]'}`}>{String(categoryCounts[tab.key]).padStart(2, '0')}</span></button>;
+              })}
             </div>
           </div>
 
-          <div className="lg:col-span-2">
-            <label
-              htmlFor="filter-difficulty"
-              className="block text-[11px] font-semibold tracking-[0.08em] uppercase text-[#657067]"
-            >
-              Difficulty
-            </label>
-            <select
-              id="filter-difficulty"
-              value={difficulty}
-              onChange={(e) => onDifficultyChange(e.target.value as DifficultyFilter)}
-              className="mt-1.5 w-full rounded-lg border border-[#E2E6E1] bg-white px-3 py-3 text-[13px] text-[#171A18] shadow-sm shadow-black/[0.02] focus:border-[#536B5B] focus:outline-none focus:ring-2 focus:ring-[#536B5B]/10 cursor-pointer"
-            >
-              {DIFFICULTY_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="lg:col-span-2">
-            <label
-              htmlFor="filter-duration"
-              className="block text-[11px] font-semibold tracking-[0.08em] uppercase text-[#657067]"
-            >
-              Duration
-            </label>
-            <select
-              id="filter-duration"
-              value={duration}
-              onChange={(e) => onDurationChange(e.target.value as DurationFilter)}
-              className="mt-1.5 w-full rounded-lg border border-[#E2E6E1] bg-white px-3 py-3 text-[13px] text-[#171A18] shadow-sm shadow-black/[0.02] focus:border-[#536B5B] focus:outline-none focus:ring-2 focus:ring-[#536B5B]/10 cursor-pointer"
-            >
-              {DURATION_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="lg:col-span-2">
-            <label
-              htmlFor="filter-altitude"
-              className="block text-[11px] font-semibold tracking-[0.08em] uppercase text-[#657067]"
-            >
-              Peak Altitude
-            </label>
-            <select
-              id="filter-altitude"
-              value={altitude}
-              onChange={(e) => onAltitudeChange(e.target.value as AltitudeFilter)}
-              className="mt-1.5 w-full rounded-lg border border-[#E2E6E1] bg-white px-3 py-3 text-[13px] text-[#171A18] shadow-sm shadow-black/[0.02] focus:border-[#536B5B] focus:outline-none focus:ring-2 focus:ring-[#536B5B]/10 cursor-pointer"
-            >
-              {ALTITUDE_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="lg:col-span-2">
-            <label
-              htmlFor="expedition-sort"
-              className="block text-[11px] font-semibold tracking-[0.08em] uppercase text-[#657067]"
-            >
-              Sort By
-            </label>
-            <select
-              id="expedition-sort"
-              value={sortBy}
-              onChange={(e) => onSortChange(e.target.value as ExpeditionSortOption)}
-              className="mt-1.5 w-full rounded-lg border border-[#D5DDD6] bg-white px-3 py-3 text-[13px] font-medium text-[#171A18] shadow-sm shadow-black/[0.02] focus:border-[#536B5B] focus:outline-none focus:ring-2 focus:ring-[#536B5B]/10 cursor-pointer"
-            >
-              {SORT_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#DCE1DC] pt-5 text-[14px]">
+            <p className="text-[#697983]">Showing <span className="font-semibold text-[#172A36]">{resultCount}</span> of {totalCount} expeditions</p>
+            {hasActiveFilters && <button type="button" onClick={onReset} className="rounded-full border border-[#C7D4DC] px-4 py-2 font-semibold text-[#29495D] transition-colors hover:border-[#29495D] hover:bg-[#29495D] hover:text-white">Clear all filters</button>}
           </div>
         </div>
-        </div>
-
       </div>
     </section>
   );

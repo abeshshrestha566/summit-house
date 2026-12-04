@@ -80,7 +80,7 @@ export function MotionHero() {
         normX.set((relX / rect.width) * 2 - 1);
         normY.set((relY / rect.height) * 2 - 1);
       }}
-      className="relative flex min-h-[96vh] w-full flex-col justify-between overflow-hidden bg-[#060807] text-white"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#060807] text-white sm:min-h-[96vh]"
     >
       {/* LAYER 1 (z-[1]): Sunlit Everest & Khumbu Massif Under Crisp Alpine Sky */}
       <motion.div
@@ -103,7 +103,7 @@ export function MotionHero() {
             src={IMAGES.everestDawn.src}
             alt={IMAGES.everestDawn.alt}
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover object-[center_36%] brightness-[1.03] contrast-[1.08] saturate-[1.06]"
+            className="h-full w-full object-cover object-[58%_36%] brightness-[1.03] contrast-[1.08] saturate-[1.06] sm:object-[center_36%]"
           />
         </motion.div>
 
@@ -175,7 +175,7 @@ export function MotionHero() {
             ? undefined
             : { y: copyScrollY, opacity: copyOpacity }
         }
-        className="relative z-[14] mx-auto mt-auto flex w-full max-w-4xl flex-col items-center px-6 pb-11 pt-52 text-center sm:pb-14 lg:px-10 will-change-transform"
+        className="relative z-[14] mx-auto mt-auto flex w-full max-w-4xl flex-col items-center px-4 pb-7 pt-36 text-center min-[390px]:px-5 sm:px-6 sm:pb-14 sm:pt-52 lg:px-10 will-change-transform"
       >
         <motion.div
           style={shouldReduceMotion ? undefined : { y: contentMouseY }}
@@ -194,7 +194,7 @@ export function MotionHero() {
             initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-2 text-[14px] font-normal tracking-[0.2em] uppercase text-white sm:text-[17px]"
+            className="mt-2 text-[12px] font-normal tracking-[0.16em] uppercase text-white min-[390px]:text-[13px] sm:text-[17px] sm:tracking-[0.2em]"
           >
             Upcoming Season · Spring 2027
           </motion.p>
@@ -212,7 +212,7 @@ export function MotionHero() {
             initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-3 font-sans text-[34px] font-light leading-[1.02] tracking-[0.06em] uppercase text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] sm:text-[52px] lg:text-[64px]"
+            className="mt-3 font-sans text-[30px] font-light leading-[1.02] tracking-[0.04em] uppercase text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] min-[390px]:text-[34px] sm:text-[52px] sm:tracking-[0.06em] lg:text-[64px]"
           >
             Everest &amp; Himalaya
           </motion.h1>
@@ -221,7 +221,7 @@ export function MotionHero() {
             initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-3.5 max-w-xl text-[14px] font-normal leading-relaxed text-white/80 sm:text-[15.5px]"
+            className="mt-3.5 max-w-xl text-[14px] font-normal leading-6 text-white/85 sm:text-[15.5px] sm:leading-relaxed"
           >
             An independent Kathmandu mountaineering house guiding Everest, all fourteen 8,000-metre peaks, and private Himalayan treks.
           </motion.p>
@@ -231,7 +231,7 @@ export function MotionHero() {
             initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.48, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 flex items-center justify-center gap-2.5"
+            className="mt-5 flex items-center justify-center gap-3 sm:mt-6 sm:gap-2.5"
           >
             {HERO_ACTION_TILES.map((item) => {
               const Icon = item.icon;
@@ -240,7 +240,7 @@ export function MotionHero() {
                   key={item.to}
                   to={item.to}
                   aria-label={item.label}
-                  className="group relative flex h-10 w-10 items-center justify-center rounded-[3px] border border-white/15 bg-white/[0.06] text-white/80 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-white/45 hover:bg-white/[0.15] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="group relative flex h-11 w-11 items-center justify-center rounded-[3px] border border-white/20 bg-black/10 text-white/90 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-white/45 hover:bg-white/[0.15] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:h-10 sm:w-10"
                 >
                   <Icon className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
                   <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap border border-white/15 bg-[#0A0D0C]/95 px-2.5 py-1 text-[10px] font-medium tracking-[0.14em] uppercase text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">

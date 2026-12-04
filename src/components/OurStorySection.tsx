@@ -11,7 +11,7 @@ export function OurStorySection() {
       id="our-story"
       className="border-b border-[#E8EAE6] bg-white overflow-hidden"
     >
-      <div className="mx-auto max-w-[1360px] px-6 py-24 lg:px-10 lg:py-32">
+      <div className="mx-auto max-w-[1360px] px-4 py-14 min-[390px]:px-5 sm:px-6 sm:py-24 lg:px-10 lg:py-32">
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: High-Contrast Monochrome Himalayan Portrait + Overlapping Dark Founding Block */}
           <motion.div
@@ -74,7 +74,7 @@ export function OurStorySection() {
               Our Story
             </p>
 
-            <h2 className="mt-5 font-serif text-[46px] font-normal leading-[0.98] tracking-[-0.035em] text-[#171A18] sm:text-[58px] lg:text-[66px]">
+            <h2 className="mt-5 font-serif text-[38px] font-normal leading-[0.98] tracking-[-0.035em] text-[#171A18] min-[390px]:text-[42px] sm:text-[58px] lg:text-[66px]">
               <span className="block">The</span>
               <span className="block">Mountains</span>
               <span className="block">Are Our</span>

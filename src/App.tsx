@@ -12,6 +12,7 @@ import { SevenSummitsPage } from './pages/SevenSummitsPage';
 import { TrekkingPage } from './pages/TrekkingPage';
 import { ExpeditionDetailPage } from './pages/ExpeditionDetailPage';
 import { TeamPage } from './pages/TeamPage';
+import { TeamDetailPage } from './pages/TeamDetailPage';
 import { SafetyPage } from './pages/SafetyPage';
 import { TrainingPage } from './pages/TrainingPage';
 import { GalleryPage } from './pages/GalleryPage';
@@ -53,6 +54,7 @@ function AnimatedRoutes() {
           <Route path="/expeditions/:slug" element={<ExpeditionDetailPage />} />
           <Route path="/trekking/:slug" element={<ExpeditionDetailPage />} />
           <Route path="/team" element={<TeamPage />} />
+          <Route path="/team/:slug" element={<TeamDetailPage />} />
           <Route path="/safety" element={<SafetyPage />} />
           <Route path="/training" element={<TrainingPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
@@ -75,7 +77,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <ScrollToTop />
-        <div className="flex min-h-screen flex-col bg-white bg-glacial-mist text-[#171A18]">
+        <div className="site-steel-blue-ui flex min-h-screen flex-col bg-white bg-glacial-mist text-[#171A18]">
           <Header />
           <main className="flex-1">
             <AnimatedRoutes />

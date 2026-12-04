@@ -106,7 +106,7 @@ export function SevenSummitsShowcase() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1360px] px-6 py-20 lg:px-10 lg:py-24">
+      <div className="relative z-10 mx-auto max-w-[1360px] px-4 py-14 min-[390px]:px-5 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Summit House Editorial Typography + Interactive 7-Peak Selector */}
           <div className="lg:col-span-5">
@@ -115,7 +115,7 @@ export function SevenSummitsShowcase() {
               <span>Continental Horizons</span>
             </div>
 
-            <h2 className="mt-2.5 font-serif text-[36px] leading-[1.06] text-[#171A18] sm:text-[44px]">
+            <h2 className="mt-2.5 font-serif text-[33px] leading-[1.06] text-[#171A18] sm:text-[44px]">
               The Seven Summits
             </h2>
 

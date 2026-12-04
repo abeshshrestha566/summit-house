@@ -65,7 +65,7 @@ export function ByTheNumbersSection() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#080B0A]/98 via-[#080B0A]/90 to-[#080B0A]/96" />
       </div>
 
-      <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-7 px-6 py-9 sm:py-11 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:py-12">
+      <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-7 px-4 py-8 min-[390px]:px-5 sm:px-6 sm:py-11 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:py-12">
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}

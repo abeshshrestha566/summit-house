@@ -94,11 +94,11 @@ export function ChooseObjectiveSection() {
 
   return (
     <section id="choose-objective" aria-label="Choose Your Objective" className="border-b border-[#E8EAE6] bg-white text-[#171A18]">
-      <div className="mx-auto max-w-[1360px] px-6 py-20 lg:px-10 lg:py-24">
+      <div className="mx-auto max-w-[1360px] px-4 py-14 min-[390px]:px-5 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
         <Reveal className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-[11px] font-medium tracking-[0.2em] uppercase text-[#536B5B]">Choose Your Objective</p>
-            <h2 className="mt-3 font-serif text-[38px] leading-[1.03] tracking-[-0.025em] text-[#171A18] sm:text-[46px] lg:text-[52px]">Select Your Himalayan Pathway</h2>
+            <h2 className="mt-3 font-serif text-[34px] leading-[1.03] tracking-[-0.025em] text-[#171A18] sm:text-[46px] lg:text-[52px]">Select Your Himalayan Pathway</h2>
           </div>
           <Link to="/expeditions" className="group inline-flex items-center gap-2 border-b border-[#536B5B] px-0 py-2 font-mono text-[10px] font-medium tracking-[0.16em] uppercase text-[#263A30] transition-colors hover:text-[#536B5B] whitespace-nowrap shrink-0">
             <span>Full Expedition Finder</span><ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />

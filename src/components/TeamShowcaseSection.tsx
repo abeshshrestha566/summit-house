@@ -1,300 +1,168 @@
-import { useState } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { TEAM_MEMBERS } from '../data/editorial';
 import { IMAGES, type ImageKey } from '../data/images';
 import { Reveal } from './Reveal';
 
 interface LeaderDisplayMeta {
-  title: string;
-  roleLabel: string;
+  role: string;
   sector: string;
-  credentialTag: string;
+  credential: string;
   image: ImageKey;
   objectPosition: string;
 }
 
 const LEADER_DISPLAY_META: Record<string, LeaderDisplayMeta> = {
-  'founder-1': {
-    title: 'Director of Mountaineering',
-    roleLabel: 'Co-Founder · High-Altitude Operations',
-    sector: 'Khumbu & 8,000m Strategy',
-    credentialTag: 'IFMGA / NMA Senior Instructor',
-    image: 'sherpaRidge',
-    objectPosition: '50% 35%',
-  },
-  'founder-2': {
-    title: 'Managing Partner, Operations',
-    roleLabel: 'Co-Founder · Aviation & Logistics',
-    sector: 'Kathmandu & Base Camp Ops',
-    credentialTag: 'Hyperbaric & Heli Dispatch',
-    image: 'baseCamp',
-    objectPosition: '52% 48%',
-  },
-  'leader-1': {
-    title: 'Senior Lead Climbing Sirdar',
-    roleLabel: '8,000m Expedition Leader',
-    sector: 'Everest & Manaslu Corridor',
-    credentialTag: 'NMA Certified · Wilderness First Responder',
-    image: 'manasluMassif',
-    objectPosition: '50% 42%',
-  },
-  'guide-1': {
-    title: 'Senior Alpine Technical Guide',
-    roleLabel: 'Technical Peak Lead',
-    sector: 'Ama Dablam & 7,000m Ridges',
-    credentialTag: 'UIAA Rock & Mixed Ice Specialist',
-    image: 'amaDablam',
-    objectPosition: '50% 38%',
-  },
+  'founder-1': { role: 'Director of Mountaineering', sector: 'Khumbu & 8,000m strategy', credential: 'IFMGA / NMA senior instructor', image: 'sherpaRidge', objectPosition: '50% 35%' },
+  'founder-2': { role: 'Managing Partner, Operations', sector: 'Kathmandu & base camp operations', credential: 'Hyperbaric & helicopter dispatch', image: 'baseCamp', objectPosition: '52% 48%' },
+  'leader-1': { role: 'Senior Lead Climbing Sirdar', sector: 'Everest & Manaslu corridor', credential: 'NMA certified / wilderness first responder', image: 'manasluMassif', objectPosition: '50% 42%' },
+  'guide-1': { role: 'Senior Alpine Technical Guide', sector: 'Ama Dablam & technical ridges', credential: 'UIAA rock & mixed-ice specialist', image: 'amaDablam', objectPosition: '50% 38%' },
 };
 
 export function TeamShowcaseSection() {
-  const shouldReduceMotion = useReducedMotion();
-  const featuredLeaders = TEAM_MEMBERS.slice(0, 4);
-  const [activeId, setActiveId] = useState<string>(featuredLeaders[0]?.id ?? 'founder-1');
+  const leaders = TEAM_MEMBERS.slice(0, 4).map((member) => ({
+    id: member.id,
+    meta: LEADER_DISPLAY_META[member.id] ?? LEADER_DISPLAY_META['founder-1'],
+  }));
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  const activeMember =
-    featuredLeaders.find((m) => m.id === activeId) ?? featuredLeaders[0];
-  const activeMeta =
-    LEADER_DISPLAY_META[activeMember?.id ?? 'founder-1'] ??
-    LEADER_DISPLAY_META['founder-1'];
-  const activeImage = IMAGES[activeMeta.image];
+  if (leaders.length === 0) return null;
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const total = leaders.length;
+    let next = index;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % total;
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + total) % total;
+    else return;
+    event.preventDefault();
+    setActiveIndex(next);
+    document.getElementById(`team-select-${leaders[next].id}`)?.focus();
+  };
 
   return (
-    <section
-      id="the-team"
-      aria-label="Expedition Leadership Roster"
-      className="relative overflow-hidden border-b border-[#E8EAE6] bg-white bg-glacial-mist text-[#171A18]"
-    >
-      {/* Layered Topographic, Ridge & Blended Monochrome Alpine Texture */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-75"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-75"
-        aria-hidden="true"
-      />
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={activeMember?.id}
-            src={activeImage.src}
-            alt=""
-            referrerPolicy="no-referrer"
-            loading="lazy"
-            style={{ objectPosition: activeMeta.objectPosition }}
-            initial={shouldReduceMotion ? { opacity: 0.14 } : { opacity: 0.04, scale: 1.03 }}
-            animate={{ opacity: 0.16, scale: 1 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0.04 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="h-full w-full object-cover grayscale contrast-115"
-          />
-        </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/88 to-white/55" />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/90 via-transparent to-white/95" />
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-[1360px] px-6 py-20 lg:px-10 lg:py-28">
-        {/* Editorial Section Header */}
-        <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[11px] font-medium tracking-[0.2em] uppercase text-[#536B5B]">
-              The Team
-            </p>
-            <h2 className="mt-3 font-serif text-[38px] leading-[1.03] tracking-[-0.025em] text-[#171A18] sm:text-[46px] lg:text-[52px]">
-              You Climb With the People Who Decide
-            </h2>
-            <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-[#747A75] sm:text-[15px]">
-              Every departure is directed on-mountain by veteran Nepalese mountaineers and government-licensed high-altitude Sirdars, backed 24/7 by our Lazimpat desk.
-            </p>
+    <section id="the-team" aria-labelledby="team-heading" className="relative overflow-hidden border-b border-[#E8EAE6] bg-[#F7F8F6] text-[#171A18]">
+      <div className="mx-auto max-w-[1360px] px-4 py-12 min-[390px]:px-5 sm:px-6 sm:py-14 lg:px-10 lg:py-20">
+        {/* Header */}
+        <Reveal className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <div className="max-w-3xl">
+            <p className="font-mono text-[11px] font-semibold tracking-[0.24em] uppercase text-[#526C7D]">Mountain leadership · Kathmandu based</p>
+            <h2 id="team-heading" className="mt-4 font-serif text-[34px] font-normal leading-[1.02] tracking-[-0.03em] text-[#15212A] min-[390px]:text-[38px] sm:text-[48px] lg:text-[58px]">The team is the expedition.</h2>
+            <p className="mt-5 max-w-2xl text-[16px] leading-7 text-[#566772] sm:text-[17px]">Nepalese-led from route planning to the summit push. The same senior people who prepare your expedition are accountable for it on the mountain.</p>
           </div>
-
-          <Link
-            to="/team"
-            className="group inline-flex items-center gap-2 rounded-full border border-[#D7DED7] bg-white/85 px-5 py-3 font-mono text-[10px] font-medium tracking-[0.16em] uppercase text-[#263A30] transition-all hover:border-[#536B5B] hover:bg-white whitespace-nowrap shrink-0"
-          >
-            <span>All Guides &amp; Sherpa Roster</span>
-            <ArrowRight
-              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
-              aria-hidden="true"
-            />
+          <Link to="/team" className="group inline-flex shrink-0 items-center gap-4 border-b border-[#8FB0CA] pb-3 font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-[#29495D] transition-colors hover:border-[#29495D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#607E91] focus-visible:ring-offset-4">
+            Meet the full team
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </Link>
         </Reveal>
 
-        {/* Two-Column Interactive Selector & Leadership Dossier */}
-        <div className="mt-12 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Hairline-Separated Leadership Role Tabs */}
-          <div
-            role="tablist"
-            aria-label="Expedition leadership roles"
-            className="flex flex-col justify-center border-b border-[#E8EAE6] lg:col-span-6"
-          >
-            {featuredLeaders.map((member, idx) => {
-              const meta = LEADER_DISPLAY_META[member.id] ?? {
-                title: member.name,
-                roleLabel: member.role,
-                sector: member.origin,
-                credentialTag: member.department,
-                image: member.image,
-                objectPosition: '50% 40%',
-              };
-              const isSelected = member.id === activeMember?.id;
+        {/* Expanding panels */}
+        <Reveal delay={0.08} className="mt-10 border-t border-[#DCE1DC] pt-10">
+          <div className="mb-4 flex items-center justify-between">
+            <p className="font-mono text-[10px] font-medium tracking-[0.22em] uppercase text-[#697983] sm:text-[11px]">Senior leadership</p>
+            <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#87959E] sm:text-[11px]">Select a leader</p>
+          </div>
 
+          <div role="group" aria-label="Senior leadership" className="flex flex-col gap-2 lg:h-[580px] lg:flex-row lg:gap-3">
+            {leaders.map((leader, index) => {
+              const isActive = index === activeIndex;
+              const image = IMAGES[leader.meta.image];
+              const number = String(index + 1).padStart(2, '0');
               return (
-                <button
-                  key={member.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveId(member.id)}
-                  onMouseEnter={() => setActiveId(member.id)}
-                  className={`group relative flex w-full flex-col justify-between gap-2 border-t border-[#E8EAE6] px-4 py-5 text-left transition-colors duration-200 sm:flex-row sm:items-center sm:px-5 sm:py-6 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#536B5B] ${
-                    isSelected
-                      ? 'bg-[#F7F8F6]'
-                      : 'bg-transparent hover:bg-[#F7F8F6]/70'
+                <div
+                  key={leader.id}
+                  className={`relative overflow-hidden rounded-[20px] bg-[#142630] transition-[flex-grow,height] duration-500 ease-out motion-reduce:transition-none lg:h-auto lg:min-w-0 lg:basis-0 ${
+                    isActive ? 'h-[440px] lg:grow-[4]' : 'h-[88px] lg:grow-[1]'
                   }`}
                 >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="team-objective-rule"
-                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                      className="absolute inset-x-0 top-0 h-[2px] bg-[#536B5B]"
-                    />
-                  )}
+                  <img
+                    src={image.src}
+                    alt={isActive ? image.alt : ''}
+                    aria-hidden={!isActive}
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    style={{ objectPosition: leader.meta.objectPosition }}
+                    className="absolute inset-y-0 left-1/2 h-full w-full max-w-none -translate-x-1/2 object-cover saturate-[0.9] lg:w-[780px]"
+                  />
+                  <div
+                    className={`pointer-events-none absolute inset-0 transition-colors duration-500 motion-reduce:transition-none ${isActive ? 'bg-[#07131B]/5' : 'bg-[#07131B]/45'}`}
+                    aria-hidden="true"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07131B]/85 via-[#07131B]/10 to-transparent" aria-hidden="true" />
 
-                  <div className="flex items-baseline gap-3.5 min-w-0">
-                    <span
-                      className={`font-mono text-[11px] tabular-nums transition-colors ${
-                        isSelected ? 'text-[#536B5B]' : 'text-[#747A75]/70'
-                      }`}
-                    >
-                      0{idx + 1}
-                    </span>
-                    <span
-                      className={`font-serif text-[26px] leading-tight transition-colors duration-200 sm:text-[31px] ${
-                        isSelected
-                          ? 'text-[#171A18]'
-                          : 'text-[#171A18]/50 group-hover:text-[#171A18]/85'
-                      }`}
-                    >
-                      {meta.title}
-                    </span>
-                  </div>
+                  {/* Full-panel select button */}
+                  <button
+                    id={`team-select-${leader.id}`}
+                    type="button"
+                    aria-label={`${leader.meta.role}, ${leader.meta.sector}`}
+                    aria-expanded={isActive}
+                    onClick={() => setActiveIndex(index)}
+                    onFocus={() => setActiveIndex(index)}
+                    onMouseEnter={() => setActiveIndex(index)}
+                    onKeyDown={(event) => handleKeyDown(event, index)}
+                    className="absolute inset-0 z-10 cursor-pointer rounded-[20px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+                  />
 
-                  <span
-                    className={`font-mono text-[10.5px] tracking-[0.14em] uppercase transition-colors duration-200 sm:text-right shrink-0 ${
-                      isSelected
-                        ? 'font-medium text-[#536B5B]'
-                        : 'text-[#747A75] group-hover:text-[#171A18]'
+                  {/* Collapsed label */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[88px] items-center gap-4 px-5 transition-opacity duration-300 motion-reduce:transition-none lg:inset-y-0 lg:h-auto lg:flex-col lg:justify-between lg:px-0 lg:py-5 ${
+                      isActive ? 'opacity-0' : 'opacity-100 delay-200'
                     }`}
                   >
-                    {meta.sector}
-                  </span>
-                </button>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/35 bg-white/10 font-mono text-[10px] tabular-nums tracking-[0.1em] text-white backdrop-blur-sm lg:mt-0">{number}</span>
+                    <span className="font-serif text-[20px] leading-[1.1] text-white lg:rotate-180 lg:text-[22px] lg:[writing-mode:vertical-rl]">{leader.meta.role}</span>
+                  </div>
+
+                  {/* Expanded details */}
+                  <div
+                    aria-hidden={!isActive}
+                    className={`pointer-events-none absolute inset-x-3 bottom-3 z-20 transition-opacity duration-300 motion-reduce:transition-none lg:inset-x-auto lg:left-4 lg:bottom-4 lg:w-[520px] ${
+                      isActive ? 'opacity-100 delay-200' : 'opacity-0'
+                    }`}
+                  >
+                    <div className="rounded-2xl border border-white/20 bg-[#07131B]/45 p-5 backdrop-blur-md sm:p-6">
+                      <p className="flex items-center gap-3 font-mono text-[10px] font-medium tracking-[0.18em] uppercase text-white/75">
+                        <span className="tabular-nums text-white">{number} / {String(leaders.length).padStart(2, '0')}</span>
+                        <span className="h-px w-5 bg-white/40" aria-hidden="true" />
+                        <span className="truncate">{leader.meta.sector}</span>
+                      </p>
+                      <h3 className="mt-2.5 font-serif text-[28px] leading-[1.06] tracking-[-0.02em] text-white sm:text-[34px]">{leader.meta.role}</h3>
+                      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        <p className="inline-flex w-fit items-center rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[12px] leading-4 text-white/90">
+                          {leader.meta.credential}
+                        </p>
+                        <Link
+                          to={`/team/${leader.id}`}
+                          tabIndex={isActive ? 0 : -1}
+                          className="group/link pointer-events-auto inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full bg-white px-5 text-[12px] font-semibold text-[#152B38] transition-colors hover:bg-[#D8E4EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#142630]"
+                        >
+                          View profile
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-1" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               );
             })}
           </div>
+        </Reveal>
 
-          {/* Right Column: Matted Alpine Surface Leadership Dossier */}
-          <div className="lg:col-span-6">
-            <div className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#DDE2DC] bg-white/95 p-5 shadow-[0_24px_55px_-40px_rgba(23,26,24,0.38)] sm:p-7">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeMember?.id}
-                  initial={
-                    shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }
-                  }
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={
-                    shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }
-                  }
-                  transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex h-full flex-col justify-between"
-                >
-                  <div>
-                    {/* Gallery-Matted Portrait Frame */}
-                    <div className="relative overflow-hidden rounded-xl bg-[#171A18] shadow-sm">
-                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#171A18]">
-                        <img
-                          src={activeImage.src}
-                          alt={activeImage.alt}
-                          referrerPolicy="no-referrer"
-                          loading="lazy"
-                          style={{ objectPosition: activeMeta.objectPosition }}
-                          className="h-full w-full object-cover transition-transform duration-500"
-                        />
-                        <div
-                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171A18]/65 via-[#171A18]/15 to-transparent"
-                          aria-hidden="true"
-                        />
-                        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4">
-                          <span className="font-mono text-[10.5px] tracking-[0.18em] uppercase text-[#B5A58B]">
-                            {activeMember?.department} · {activeMember?.origin}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="mt-6">
-                      <p className="font-mono text-[11px] font-medium tracking-[0.2em] uppercase text-[#536B5B]">
-                        {activeMeta.roleLabel}
-                      </p>
-                      <h3 className="mt-1.5 font-serif text-[28px] leading-tight text-[#171A18]">
-                        {activeMeta.title}
-                      </h3>
-                      <p className="mt-2 text-[14px] leading-relaxed text-[#747A75]">
-                        {activeMember?.bio}
-                      </p>
-                    </div>
-
-                    <dl className="mt-5 grid grid-cols-1 gap-3 border-t border-[#E8EAE6] pt-4 sm:grid-cols-2">
-                      <div className="rounded-lg border border-[#E8EAE6] bg-[#F7F8F6] px-4 py-3">
-                        <dt className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#747A75]">
-                          Primary Sector
-                        </dt>
-                        <dd className="mt-1 text-[13px] font-medium text-[#171A18]">
-                          {activeMeta.sector}
-                        </dd>
-                      </div>
-                      <div className="rounded-lg border border-[#E8EAE6] bg-[#F7F8F6] px-4 py-3">
-                        <dt className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#747A75]">
-                          Credential Standard
-                        </dt>
-                        <dd className="mt-1 text-[13px] font-medium text-[#171A18]">
-                          {activeMeta.credentialTag}
-                        </dd>
-                      </div>
-                    </dl>
-                  </div>
-
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#E8EAE6] pt-4">
-                    <Link
-                      to="/team"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#263A30] px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-[#536B5B] whitespace-nowrap shrink-0"
-                    >
-                      <span>View Profile &amp; Full Roster</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-
-                    <Link
-                      to="/enquire"
-                      className="font-mono text-[10.5px] font-medium tracking-[0.16em] uppercase text-[#536B5B] transition-colors hover:text-[#171A18] whitespace-nowrap shrink-0"
-                    >
-                      Request Guide Dossier
-                    </Link>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-        </div>
-
-        <p className="mt-8 text-[12px] text-[#747A75]">
-          Named guide biographies, IFMGA/NMA certification numbers, and 1:1 Climbing Sherpa assignments are issued 30 days ahead of Kathmandu departure.
-        </p>
+        {/* Dossier line */}
+        <Reveal className="mt-8 flex flex-col gap-4 border-t border-[#DCE1DC] pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-2xl text-[14px] leading-6 text-[#566772]">
+            <span className="font-serif text-[20px] text-[#15212A]">Your lead team is named before departure.</span>{' '}
+            Guide biographies, certification records, and staffing ratios are included in every expedition dossier.
+          </p>
+          <Link
+            to="/enquire"
+            className="group inline-flex shrink-0 items-center gap-3 border-b border-[#8FB0CA] pb-2 font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-[#29495D] transition-colors hover:border-[#29495D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#607E91] focus-visible:ring-offset-4"
+          >
+            Request a guide dossier
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

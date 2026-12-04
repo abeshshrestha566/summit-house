@@ -58,7 +58,7 @@ export function JournalDetailPage() {
         </div>
       </header>
 
-      <figure className="mx-auto max-w-[1360px] px-0 sm:px-6 lg:px-10">
+      <figure className="mx-auto max-w-[1360px] px-0 pb-2 pt-8 sm:px-6 sm:pt-12 lg:px-10 lg:pt-14">
         <MediaImage imageKey={article.image} aspectClassName="aspect-[16/9] sm:aspect-[2/1] lg:aspect-[2.2/1]" priority />
         <figcaption className="px-6 pt-3 text-[11px] text-[#89918A] sm:px-0">A field dispatch from Summit House</figcaption>
       </figure>
@@ -88,11 +88,26 @@ export function JournalDetailPage() {
             <div><p className="font-mono text-[10px] font-medium tracking-[0.18em] uppercase text-[#536B5B]">Keep exploring</p><h2 className="mt-1 font-serif text-[30px]">Related stories</h2></div>
             <Link to="/journal" className="hidden items-center gap-1.5 text-[12px] font-semibold text-[#263A30] transition-colors hover:text-[#536B5B] sm:inline-flex">All dispatches<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
           </div>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {related.map((item) => <Link key={item.slug} to={`/journal/${item.slug}`} className="group overflow-hidden rounded-xl border border-[#E5E8E3] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#C9D2CA] hover:shadow-[0_18px_40px_-30px_rgba(23,26,24,0.38)]">
-              <MediaImage imageKey={item.image} aspectClassName="aspect-[16/10]" className="transition-transform duration-700 group-hover:[&_img]:scale-[1.04]" />
-              <div className="p-5"><p className="text-[10px] font-medium text-[#536B5B]">{item.category}<span className="mx-2 text-[#B5A58B]">/</span>{item.readTime}</p><h3 className="mt-2 font-serif text-[23px] leading-[1.16] transition-colors group-hover:text-[#536B5B]">{item.title}</h3><p className="mt-2 line-clamp-2 text-[12px] leading-5 text-[#747A75]">{item.excerpt}</p></div>
-            </Link>)}
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((item) => (
+              <Link key={item.slug} to={`/journal/${item.slug}`} aria-label={`Read ${item.title}`} className="group flex w-full flex-col overflow-hidden rounded-[22px] border border-[#D6E0E6] bg-white shadow-[0_14px_42px_-36px_rgba(10,31,44,0.38)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#AEBFC9] hover:shadow-[0_26px_60px_-38px_rgba(10,31,44,0.52)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#607E91] focus-visible:ring-offset-2">
+                <div className="relative overflow-hidden bg-[#142630]">
+                  <MediaImage imageKey={item.image} aspectClassName="aspect-[4/3]" className="transition-transform duration-700 group-hover:[&_img]:scale-[1.045]" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101613]/25 via-transparent to-transparent opacity-70" />
+                  <span className="absolute left-4 top-4 max-w-[75%] truncate rounded-full border border-white/60 bg-white/95 px-3.5 py-2 text-[11px] font-semibold text-[#29495D] shadow-sm">{item.category}</span>
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#102430]/80 px-3 py-2 text-[11px] font-medium text-white backdrop-blur-sm"><Clock3 className="h-3.5 w-3.5" aria-hidden="true" />{item.readTime}</span>
+                </div>
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <p className="font-mono text-[11px] tracking-[0.08em] text-[#7A8A94]">{item.date}</p>
+                  <h3 className="mt-3 line-clamp-3 font-serif text-[26px] leading-[1.12] tracking-[-0.015em] text-[#15212A] transition-colors group-hover:text-[#365A70]">{item.title}</h3>
+                  <p className="mt-4 line-clamp-3 text-[15px] leading-7 text-[#697983]">{item.excerpt}</p>
+                  <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#DCE4E9] pt-4">
+                    <span className="line-clamp-1 text-[12px] font-medium text-[#697983]">By {item.author}</span>
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C7D4DC] text-[#29495D] transition-all group-hover:border-[#29495D] group-hover:bg-[#29495D] group-hover:text-white"><ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" /></span>
+                  </div>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

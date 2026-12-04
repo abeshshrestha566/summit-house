@@ -9,6 +9,7 @@ interface PageHeaderProps {
   description: string;
   imageKey?: ImageKey;
   breadcrumb?: { label: string; to?: string }[];
+  align?: 'left' | 'center';
 }
 
 export function PageHeader({
@@ -17,6 +18,7 @@ export function PageHeader({
   description,
   imageKey,
   breadcrumb,
+  align = 'left',
 }: PageHeaderProps) {
   const shouldReduceMotion = useReducedMotion();
   const backdropAsset = IMAGES[imageKey ?? 'everestDawn'];
@@ -41,7 +43,7 @@ export function PageHeader({
       <div className="relative z-10">
         <div className="mx-auto max-w-[1360px] px-6 py-14 lg:px-10 lg:py-20">
           {breadcrumb && breadcrumb.length > 0 && (
-            <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-[12px] text-[#747A75]">
+            <nav aria-label="Breadcrumb" className={`mb-6 flex flex-wrap items-center gap-2 text-[12px] text-[#747A75] ${align === 'center' ? 'justify-center' : ''}`}>
               {breadcrumb.map((item, idx) => (
                 <span key={item.label} className="flex items-center gap-2">
                   {idx > 0 && <span aria-hidden="true">/</span>}
@@ -57,7 +59,7 @@ export function PageHeader({
             </nav>
           )}
 
-          <div className={imageKey ? 'grid grid-cols-1 items-center gap-10 lg:grid-cols-12' : 'max-w-3xl'}>
+          <div className={imageKey ? 'grid grid-cols-1 items-center gap-10 lg:grid-cols-12' : align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'}>
             <motion.div
               initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -70,7 +72,7 @@ export function PageHeader({
               <h1 className="mt-3 font-serif text-[40px] leading-[1.08] tracking-tight text-[#171A18] sm:text-[52px]">
                 {title}
               </h1>
-              <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-[#747A75]">
+              <p className={`mt-5 max-w-2xl text-[16px] leading-relaxed text-[#747A75] ${align === 'center' ? 'mx-auto' : ''}`}>
                 {description}
               </p>
             </motion.div>

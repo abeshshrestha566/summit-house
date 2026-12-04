@@ -84,10 +84,10 @@ export function ExpeditionCard({ expedition }: ExpeditionCardProps) {
         </div>
       </Link>
 
-      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+      <div className="flex flex-1 flex-col justify-between p-4 min-[390px]:p-5 sm:p-6">
         <div>
           <p className="truncate text-[11px] font-medium tracking-[0.04em] text-[#737B74]">{expedition.location}</p>
-          <h3 className="mt-2 font-serif text-[28px] leading-[1.08] text-[#171A18]">
+          <h3 className="mt-2 font-serif text-[26px] leading-[1.08] text-[#171A18] min-[390px]:text-[28px]">
             <Link to={detailPath} className="hover:text-[#536B5B] transition-colors">
               {expedition.name}
             </Link>
@@ -113,13 +113,13 @@ export function ExpeditionCard({ expedition }: ExpeditionCardProps) {
           </dl>
         </div>
 
-        <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#E8EAE6] pt-4">
+        <div className="mt-5 flex flex-col items-stretch gap-3 border-t border-[#E8EAE6] pt-4 min-[390px]:flex-row min-[390px]:items-center min-[390px]:justify-between">
           <span className="text-[12px] text-[#747A75] transition-colors group-hover:text-[#536B5B]">
             {expedition.region}
           </span>
           <Link
             to={detailPath}
-            className="inline-flex items-center gap-2 rounded-full bg-[#263A30] px-4 py-2.5 text-[12px] font-medium text-white transition-colors hover:bg-[#536B5B] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#263A30] px-4 py-2.5 text-[12px] font-medium text-white transition-colors hover:bg-[#536B5B]"
           >
             <span>View Expedition</span>
             <ArrowRight

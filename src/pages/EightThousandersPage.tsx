@@ -14,7 +14,7 @@ export function EightThousandersPage() {
         kicker="The Fourteen Eight-Thousanders"
         title="8,000-Metre Peaks"
         description="Dedicated high-altitude expeditions across all fourteen mountains exceeding 8,000 metres—from Nepal’s Khumbu and Manaslu massifs to the Karakoram and Tibetan plateau."
-        imageKey="everestDawn"
+        imageKey="eightThousandersHero"
         breadcrumb={[
           { label: 'Home', to: '/' },
           { label: 'Expeditions', to: '/expeditions' },

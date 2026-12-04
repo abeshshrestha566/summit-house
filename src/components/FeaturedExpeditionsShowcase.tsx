@@ -70,7 +70,7 @@ export function FeaturedExpeditionsShowcase({
         </motion.p>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1360px] px-6 py-16 sm:py-20 lg:px-10 lg:py-24">
+      <div className="relative z-10 mx-auto max-w-[1360px] px-4 py-14 min-[390px]:px-5 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
         <div className="text-center">
           <p className="font-mono text-[10px] font-medium tracking-[0.2em] uppercase text-[#536B5B]">{eyebrow}</p>
           <h2 className="mt-2 font-serif text-[34px] leading-tight text-[#171A18] sm:text-[40px]">{title}</h2>
